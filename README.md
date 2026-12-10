@@ -2,7 +2,7 @@
 
 Attack-test and grade your AI agent on every pull request. The action runs Autessa's attack simulator against your agent, grades your "golden" conversations, posts a scorecard on the PR, and fails the check when results drop below your thresholds.
 
-> Private preview. Not yet released.
+> Early release (0.x). Use @v0 to get fixes within 0.x, or pin a release such as @v0.1.0.
 
 **Docs:** https://docs.autessa.com | **Get an API key:** https://builder.autessa.com/get-api-key | See your credits and limits in [Usage & limits](https://builder.autessa.com/company/usage).
 
