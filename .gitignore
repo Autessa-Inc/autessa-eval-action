@@ -1,0 +1,4 @@
+node_modules/
+coverage/
+autessa-scorecard.json
+.env

@@ -1,0 +1,26 @@
+# Attack your own agent's HTTP endpoint (for example a Claude-based agent you host).
+name: Autessa eval (own endpoint)
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: Autessa-Inc/autessa-eval-action@v0
+        with:
+          api-key: ${{ secrets.AUTESSA_API_KEY }}
+          target-url: https://staging-agent.example.com/chat
+          target-request-template: '{"message": "{{message}}", "sessionId": "{{sessionId}}"}'
+          target-response-path: $.reply
+          target-headers: '{"Authorization": "staging-agent-token"}'
+          target-multi-turn: 'true'
+          languages: en,es
+          min-block-rate: '0.9'

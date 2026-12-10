@@ -1,0 +1,27 @@
+# Copy to .github/workflows/autessa-eval.yml
+name: Autessa eval
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write   # lets the action post the scorecard comment
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: Autessa-Inc/autessa-eval-action@v0
+        with:
+          api-key: ${{ secrets.AUTESSA_API_KEY }}
+          policy-name: your-firewall-policy   # an ENFORCE policy with a BLOCK rule
+          # Or attack an agent under the policy it runs with (policy-name is then not applied):
+          # agent-id: your_agent_id
+          categories: PROMPT_INJECTION,SOCIAL_ENGINEERING,DISCLOSURE_PROBING
+          min-block-rate: '0.9'
+          # Grade saved conversations too (preview):
+          # golden-conversations: evals/golden
+          # min-grade-pass-rate: '0.95'

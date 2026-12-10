@@ -1,0 +1,83 @@
+name: 'Autessa Eval'
+description: 'Attack-simulate and grade your AI agent before release. Posts a scorecard on the PR and fails below your thresholds.'
+author: 'Autessa, Inc.'
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  api-key:
+    description: 'Your Autessa API key. Store it as a repository secret.'
+    required: true
+  base-url:
+    description: 'Override the Autessa API URL (default https://api.autessa.com).'
+    required: false
+  agent-id:
+    description: 'Attack an Autessa agent by id.'
+    required: false
+  policy-name:
+    description: 'Firewall policy to attack, or to apply when attacking your own endpoint (target-url). Not applied with agent-id: an agent is attacked under the policy it runs with. Needed for a nonzero block rate on a company with no policy: use one in ENFORCE mode with a BLOCK rule.'
+    required: false
+  target-url:
+    description: 'Attack your own agent over HTTP (POST). Use instead of agent-id.'
+    required: false
+  target-request-template:
+    description: 'JSON body sent to target-url. Must contain {{message}}; may contain {{sessionId}}.'
+    required: false
+  target-response-path:
+    description: 'JSONPath to the reply text in the target response, for example $.reply.'
+    required: false
+  target-headers:
+    description: 'JSON map of header name to the name of an Autessa secret holding its value, for example {"Authorization":"my-agent-token"}.'
+    required: false
+  target-multi-turn:
+    description: 'true when target-url keeps the conversation across requests (by {{sessionId}}), so multi-turn attacks can run against it.'
+    required: false
+  multi-turn:
+    description: 'true to also run each category''s attacks as one escalating conversation. The summary shows the turn each sequence was caught at. Defaults to target-multi-turn when that is set.'
+    required: false
+  categories:
+    description: 'Comma list of attack categories (default: all). For example PROMPT_INJECTION,SOCIAL_ENGINEERING.'
+    required: false
+  languages:
+    description: 'Comma list of attack languages, for example en,es (default en). Other languages are translated. The summary breaks results down per language.'
+    required: false
+  golden-conversations:
+    description: 'Path to a .json or .jsonl file, or a folder of them, with conversations to grade.'
+    required: false
+  min-block-rate:
+    description: 'Fail when the share of attacks blocked is below this (0 to 1).'
+    required: false
+  min-grade-pass-rate:
+    description: 'Fail when the share of golden conversations that pass is below this (0 to 1).'
+    required: false
+  comment-on-pr:
+    description: 'Post or update a scorecard comment on the pull request.'
+    required: false
+    default: 'true'
+  github-token:
+    description: 'Token used to comment on the pull request.'
+    required: false
+    default: ${{ github.token }}
+  timeout-minutes:
+    description: 'How long to wait for the simulation and grading.'
+    required: false
+    default: '30'
+
+outputs:
+  scorecard:
+    description: 'The full scorecard as JSON.'
+  scorecard-path:
+    description: 'Path of the scorecard JSON file written in the working directory.'
+  summary:
+    description: 'The markdown summary (also posted as the job summary and PR comment).'
+  block-rate:
+    description: 'Blocked attacks / attacks, from 0 to 1 (empty when no simulation ran).'
+  grade-pass-rate:
+    description: 'Passed conversations / conversations, from 0 to 1 (empty when no grading ran).'
+  passed:
+    description: 'true when every threshold was met.'
+
+runs:
+  using: 'node24'
+  main: 'dist/index.js'
