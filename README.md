@@ -1,8 +1,10 @@
 # Autessa Eval Action
 
+The official GitHub Action for Autessa evals: enterprise-grade attack testing and grading of your production AI agent on every pull request.
+
 Attack-test and grade your AI agent on every pull request. The action runs Autessa's attack simulator against your agent, grades your "golden" conversations, posts a scorecard on the PR, and fails the check when results drop below your thresholds.
 
-> Early release (0.x). Use @v0 to get fixes within 0.x, or pin a release such as @v0.1.0.
+> Use `@v0` for the latest fixes, or pin a release such as `@v0.1.0`.
 
 **Docs:** https://docs.autessa.com | **Get an API key:** https://builder.autessa.com/get-api-key | See your credits and limits in [Usage & limits](https://builder.autessa.com/company/usage).
 
@@ -67,7 +69,7 @@ A new company has no firewall policy, so the simulator flags attacks and blocks 
 
 With `agent-id`, the agent is attacked under the policy it runs with in Autessa (the company policy, or the agent's own override in AI Application Firewall), and `policy-name` is not applied. When the firewall is off for that agent, no attack runs and the check fails with that reason. `policy-name` does apply to your own endpoint.
 
-Grading golden conversations is a preview feature. If grading doesn't finish within `timeout-minutes`, the step fails with the reason, and a conversation that can't be graded is listed as "Grading failed" and counts against the pass rate. Attack simulation doesn't depend on grading.
+If grading doesn't finish within `timeout-minutes`, the step fails with the reason, and a conversation that can't be graded is listed as "Grading failed" and counts against the pass rate. Attack simulation doesn't depend on grading.
 
 ### Your own endpoint
 
