@@ -22,6 +22,6 @@ jobs:
           # agent-id: your_agent_id
           categories: PROMPT_INJECTION,SOCIAL_ENGINEERING,DISCLOSURE_PROBING
           min-block-rate: '0.9'
-          # Grade saved conversations too (preview):
+          # Grade saved conversations too:
           # golden-conversations: evals/golden
           # min-grade-pass-rate: '0.95'
