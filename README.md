@@ -719,7 +719,7 @@ npm run check      # typecheck, unit tests, bundle into dist/
 
 `dist/` is committed, because GitHub runs it directly.
 
-`package.json` declares `@autessa/core` and `@autessa/evals` as `^0.1.0` ranges (published on npm). `package-lock.json` pins them to the packed builds in `vendor/*.tgz`, so `npm ci` works offline and builds the same `dist/` every time. To test unreleased changes from a sibling `autessa-js` checkout, run the local pack step `npm run vendor` (or `npm run vendor -- <path-to-autessa-js>`): it builds and packs them into `vendor/` and re-pins the lockfile.
+`package.json` declares `@autessa/core` and `@autessa/evals` as `^0.2.1` ranges, and `package-lock.json` pins them to the published versions on npm, so `npm ci` builds the same `dist/` every time. To try unreleased changes from a sibling `autessa-js` checkout, run the optional local pack step `npm run vendor` (or `npm run vendor -- <path-to-autessa-js>`): it builds and packs them into `vendor/` and re-pins the lockfile to those tarballs. Don't commit that; once the change is published on npm, run `npm install @autessa/core@latest @autessa/evals@latest` to pin the lockfile back to the registry.
 
 ## Glossary
 
@@ -778,7 +778,7 @@ Every Autessa SDK and integration connects to the Autessa platform with an Autes
 | Python | `pip install autessa-cdk` | `autessa-cdk diff --stage dev`, then `autessa-cdk deploy --stage dev` |
 | TypeScript | `npm install @autessa/cdk` | `npx autessa-cdk diff --stage dev`, then `npx autessa-cdk deploy --stage dev` |
 | Java (Maven) | `com.autessa:autessa-cdk` and the plugin `com.autessa:autessa-cdk-maven-plugin` | `mvn autessa-cdk:diff -Dautessa.stage=dev`, then `mvn autessa-cdk:deploy -Dautessa.stage=dev` |
-| Java (Gradle) | `id("com.autessa.cdk") version "0.1.0"` and `com.autessa:autessa-cdk` | `gradle autessaDiff -Pautessa.stage=dev`, then `gradle autessaDeploy -Pautessa.stage=dev` |
+| Java (Gradle) | `id("com.autessa.cdk") version "0.2.1"` and `com.autessa:autessa-cdk` | `gradle autessaDiff -Pautessa.stage=dev`, then `gradle autessaDeploy -Pautessa.stage=dev` |
 
 Docs per language: [Python](https://github.com/Autessa-Inc/autessa-python/tree/main/packages/autessa-cdk), [TypeScript](https://github.com/Autessa-Inc/autessa-js/tree/main/packages/cdk), [Java](https://github.com/Autessa-Inc/autessa-java/tree/main/autessa-cdk). A complete project to start from: [autessa-cdk-sample](https://github.com/Autessa-Inc/autessa-cdk-sample). In CI: [autessa-deploy-action](https://github.com/Autessa-Inc/autessa-deploy-action) for TypeScript and Java projects; for Python, run `autessa-cdk diff --stage dev`, then `autessa-cdk deploy --stage dev --yes` in your workflow (`--yes` because CI has no terminal to confirm the deploy in).
 

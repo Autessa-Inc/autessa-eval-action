@@ -1,6 +1,6 @@
 {
   "name": "autessa-eval-action",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "GitHub Action: attack-simulate and grade your AI agent before release.",
   "license": "Apache-2.0",
@@ -17,8 +17,8 @@
   "dependencies": {
     "@actions/core": "^3.0.1",
     "@actions/github": "^9.1.1",
-    "@autessa/core": "^0.1.0",
-    "@autessa/evals": "^0.1.0"
+    "@autessa/core": "^0.2.1",
+    "@autessa/evals": "^0.2.1"
   },
   "overrides": {
     "esbuild": "^0.28.1"

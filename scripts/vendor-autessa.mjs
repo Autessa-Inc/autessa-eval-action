@@ -1,9 +1,10 @@
-// Local pack step, used until the @autessa packages are on npm.
+// Optional local pack step: builds the @autessa packages from an autessa-js checkout and pins them for this repo.
 //
-// package.json declares real version ranges (for example "@autessa/core": "^0.1.0"), so a packed or
-// published copy of this package resolves anywhere. This script builds and packs those packages from a
+// Normally package-lock.json pins the @autessa packages to their published versions on npm. Use this script
+// only to build against autessa-js changes that are not on npm yet: it builds and packs those packages from a
 // sibling autessa-js checkout into vendor/, then points package-lock.json at the tarballs. `npm ci` and
-// `npm install` then install from vendor/ without touching the ranges in package.json.
+// `npm install` then install from vendor/ without touching the ranges in package.json. Once the change is
+// published, `npm install @autessa/<pkg>@latest` re-pins the lockfile to the registry and vendor/ can go.
 //
 //   npm run vendor                      # uses ../autessa-js
 //   npm run vendor -- <path-to-autessa-js>
